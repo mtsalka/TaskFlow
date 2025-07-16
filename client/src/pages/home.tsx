@@ -1,31 +1,63 @@
 import { useState } from 'react';
-import { Search, Inbox, Calendar, ChevronRight, ChevronDown, Plus, Share, Eye, MoreHorizontal, CheckCircle } from 'lucide-react';
+import { Search, Inbox, Calendar, ChevronRight, ChevronDown, Plus, Share, Eye, MoreHorizontal, CheckCircle, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function Home() {
   const [tasks, setTasks] = useState([
-    { id: 1, text: 'Finalise yearly strategy slides', completed: false },
-    { id: 2, text: 'Write a PRD for Smart selection feature', completed: false },
-    { id: 3, text: 'Read and comment Kate\'s PRD on analytics dashboard', completed: false },
-    { id: 4, text: 'Prepare speaking notes for the monday\'s internal conference', completed: false },
-    { id: 5, text: 'Prepare sprint planning', completed: false },
-    { id: 6, text: 'Set up the A/B experiment for new map widget', completed: false },
-    { id: 7, text: 'Clean up notes after the AI training', completed: false }
+    { id: 1, text: 'Finalise yearly strategy slides', completed: false, description: '', priority: '1', size: 'M' },
+    { id: 2, text: 'Write a PRD for Smart selection feature', completed: false, description: '', priority: '2', size: 'L' },
+    { id: 3, text: 'Read and comment Kate\'s PRD on analytics dashboard', completed: false, description: '', priority: '1', size: 'S' },
+    { id: 4, text: 'Prepare speaking notes for the monday\'s internal conference', completed: false, description: '', priority: '3', size: 'M' },
+    { id: 5, text: 'Prepare sprint planning', completed: false, description: '', priority: '2', size: 'L' },
+    { id: 6, text: 'Set up the A/B experiment for new map widget', completed: false, description: '', priority: '1', size: 'M' },
+    { id: 7, text: 'Clean up notes after the AI training', completed: false, description: '', priority: '3', size: 'S' }
   ]);
   
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTaskText, setNewTaskText] = useState('');
   const [nextId, setNextId] = useState(8);
+  const [showModal, setShowModal] = useState(false);
+  const [modalData, setModalData] = useState({
+    title: '',
+    description: '',
+    priority: '1',
+    size: 'M'
+  });
 
   const handleAddTask = () => {
     if (newTaskText.trim()) {
-      setTasks([...tasks, { id: nextId, text: newTaskText.trim(), completed: false }]);
+      setTasks([...tasks, { id: nextId, text: newTaskText.trim(), completed: false, description: '', priority: '1', size: 'M' }]);
       setNextId(nextId + 1);
       setNewTaskText('');
       setIsAddingTask(false);
     }
+  };
+
+  const handleModalSave = () => {
+    if (modalData.title.trim()) {
+      setTasks([...tasks, { 
+        id: nextId, 
+        text: modalData.title.trim(), 
+        completed: false, 
+        description: modalData.description,
+        priority: modalData.priority,
+        size: modalData.size
+      }]);
+      setNextId(nextId + 1);
+      setModalData({ title: '', description: '', priority: '1', size: 'M' });
+      setShowModal(false);
+    }
+  };
+
+  const handleModalCancel = () => {
+    setModalData({ title: '', description: '', priority: '1', size: 'M' });
+    setShowModal(false);
   };
 
   const toggleTaskCompletion = (id: number) => {
@@ -75,7 +107,10 @@ export default function Home() {
 
         {/* Add Task Button */}
         <div className="p-4 border-b border-gray-200">
-          <button className="w-full text-left text-red-500 hover:text-red-600 font-medium flex items-center space-x-2">
+          <button 
+            onClick={() => setShowModal(true)}
+            className="w-full text-left text-red-500 hover:text-red-600 font-medium flex items-center space-x-2"
+          >
             <Plus className="w-4 h-4" />
             <span>Add task</span>
           </button>
@@ -231,7 +266,7 @@ export default function Home() {
               </div>
             ) : (
               <button
-                onClick={() => setIsAddingTask(true)}
+                onClick={() => setShowModal(true)}
                 className="flex items-center space-x-2 text-gray-500 hover:text-red-500 transition-colors"
               >
                 <Plus className="w-4 h-4" />
@@ -241,6 +276,76 @@ export default function Home() {
           </div>
         </main>
       </div>
+
+      {/* Add Task Modal */}
+      <Dialog open={showModal} onOpenChange={setShowModal}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Add New Task</DialogTitle>
+            <button
+              onClick={handleModalCancel}
+              className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="title">Task title</Label>
+              <Input
+                id="title"
+                value={modalData.title}
+                onChange={(e) => setModalData({...modalData, title: e.target.value})}
+                placeholder="Enter task title"
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="description">Task description</Label>
+              <Textarea
+                id="description"
+                value={modalData.description}
+                onChange={(e) => setModalData({...modalData, description: e.target.value})}
+                placeholder="Enter task description"
+                rows={3}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="priority">Priority</Label>
+              <Select value={modalData.priority} onValueChange={(value) => setModalData({...modalData, priority: value})}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="1">1</SelectItem>
+                  <SelectItem value="2">2</SelectItem>
+                  <SelectItem value="3">3</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="size">Size</Label>
+              <Select value={modalData.size} onValueChange={(value) => setModalData({...modalData, size: value})}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="S">S</SelectItem>
+                  <SelectItem value="M">M</SelectItem>
+                  <SelectItem value="L">L</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={handleModalCancel}>
+              Cancel
+            </Button>
+            <Button onClick={handleModalSave} className="bg-red-500 hover:bg-red-600">
+              Save
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
