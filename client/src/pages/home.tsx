@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Inbox, Calendar, ChevronRight, ChevronDown, Plus, Share, Eye, MoreHorizontal, CheckCircle, X } from 'lucide-react';
+import { Search, Inbox, Calendar, ChevronRight, ChevronDown, Plus, Share, Eye, MoreHorizontal, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -282,12 +282,6 @@ export default function Home() {
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Add New Task</DialogTitle>
-            <button
-              onClick={handleModalCancel}
-              className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
