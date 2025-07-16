@@ -6,25 +6,37 @@ import { Checkbox } from '@/components/ui/checkbox';
 
 export default function Home() {
   const [tasks, setTasks] = useState([
-    'Finalise yearly strategy slides',
-    'Write a PRD for Smart selection feature',
-    'Read and comment Kate\'s PRD on analytics dashboard',
-    'Prepare speaking notes for the monday\'s internal conference',
-    'Prepare sprint planning',
-    'Set up the A/B experiment for new map widget',
-    'Clean up notes after the AI training'
+    { id: 1, text: 'Finalise yearly strategy slides', completed: false },
+    { id: 2, text: 'Write a PRD for Smart selection feature', completed: false },
+    { id: 3, text: 'Read and comment Kate\'s PRD on analytics dashboard', completed: false },
+    { id: 4, text: 'Prepare speaking notes for the monday\'s internal conference', completed: false },
+    { id: 5, text: 'Prepare sprint planning', completed: false },
+    { id: 6, text: 'Set up the A/B experiment for new map widget', completed: false },
+    { id: 7, text: 'Clean up notes after the AI training', completed: false }
   ]);
   
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTaskText, setNewTaskText] = useState('');
+  const [nextId, setNextId] = useState(8);
 
   const handleAddTask = () => {
     if (newTaskText.trim()) {
-      setTasks([...tasks, newTaskText.trim()]);
+      setTasks([...tasks, { id: nextId, text: newTaskText.trim(), completed: false }]);
+      setNextId(nextId + 1);
       setNewTaskText('');
       setIsAddingTask(false);
     }
   };
+
+  const toggleTaskCompletion = (id: number) => {
+    setTasks(tasks.map(task => 
+      task.id === id ? { ...task, completed: !task.completed } : task
+    ));
+  };
+
+  const completedTasks = tasks.filter(task => task.completed).length;
+  const totalTasks = tasks.length;
+  const progressPercentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
   const handleCancelTask = () => {
     setNewTaskText('');
@@ -146,12 +158,35 @@ export default function Home() {
         <main className="flex-1 px-6 py-6">
           <h1 className="text-xl font-medium text-gray-900 mb-6">Week plan</h1>
           
+          {/* Progress Bar */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-gray-600">Progress</span>
+              <span className="text-sm text-gray-600">{completedTasks} of {totalTasks} tasks</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div 
+                className="bg-red-500 h-2 rounded-full transition-all duration-300 ease-out"
+                style={{ width: `${progressPercentage}%` }}
+              ></div>
+            </div>
+            <div className="mt-1 text-right">
+              <span className="text-sm text-gray-600">{progressPercentage}%</span>
+            </div>
+          </div>
+
           {/* Task List */}
           <div className="space-y-3">
-            {tasks.map((task, index) => (
-              <div key={index} className="flex items-center space-x-3 group">
-                <Checkbox className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 focus:ring-2" />
-                <span className="text-gray-700 group-hover:text-gray-900">{task}</span>
+            {tasks.map((task) => (
+              <div key={task.id} className="flex items-center space-x-3 group">
+                <Checkbox 
+                  checked={task.completed}
+                  onCheckedChange={() => toggleTaskCompletion(task.id)}
+                  className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 focus:ring-2" 
+                />
+                <span className={`group-hover:text-gray-900 ${task.completed ? 'text-gray-500 line-through' : 'text-gray-700'}`}>
+                  {task.text}
+                </span>
               </div>
             ))}
           </div>
