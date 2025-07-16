@@ -394,6 +394,7 @@ export default function Home() {
                   setModalData({ ...modalData, title: e.target.value })
                 }
                 placeholder="Enter task title"
+                className="text-xs"
               />
             </div>
             <div className="grid gap-2">
