@@ -37,6 +37,12 @@ export default function Home() {
   const completedTasks = tasks.filter(task => task.completed).length;
   const totalTasks = tasks.length;
   const progressPercentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+  
+  const getProgressBarColor = () => {
+    if (progressPercentage < 50) return 'bg-red-500';
+    if (progressPercentage <= 80) return 'bg-yellow-500';
+    return 'bg-green-500';
+  };
 
   const handleCancelTask = () => {
     setNewTaskText('');
@@ -166,7 +172,7 @@ export default function Home() {
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
               <div 
-                className="bg-red-500 h-2 rounded-full transition-all duration-300 ease-out"
+                className={`${getProgressBarColor()} h-2 rounded-full transition-all duration-300 ease-out`}
                 style={{ width: `${progressPercentage}%` }}
               ></div>
             </div>
