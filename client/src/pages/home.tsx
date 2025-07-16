@@ -187,9 +187,9 @@ export default function Home() {
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-medium text-sm">
-              V
+              JD
             </div>
-            <span className="text-gray-700 font-medium">Vladimir</span>
+            <span className="text-gray-700 font-medium">John Doe</span>
           </div>
         </div>
 
