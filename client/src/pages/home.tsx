@@ -9,27 +9,11 @@ import {
   Share,
   Eye,
   MoreHorizontal,
-  CheckCircle,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import TaskItem from "@/components/TaskItem";
+import AddTaskForm from "@/components/AddTaskForm";
+import TaskModal from "@/components/TaskModal";
+import ProgressBar from "@/components/ProgressBar";
 
 export default function Home() {
   const [tasks, setTasks] = useState([
@@ -155,14 +139,6 @@ export default function Home() {
 
   const completedTasks = tasks.filter((task) => task.completed).length;
   const totalTasks = tasks.length;
-  const progressPercentage =
-    totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
-
-  const getProgressBarColor = () => {
-    if (progressPercentage < 50) return "bg-red-500";
-    if (progressPercentage <= 80) return "bg-yellow-500";
-    return "bg-green-500";
-  };
 
   const handleCancelTask = () => {
     setNewTaskText("");
@@ -292,173 +268,41 @@ export default function Home() {
           <h1 className="text-xl font-medium text-gray-900 mb-6">Week plan</h1>
 
           {/* Progress Bar */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-600">Progress</span>
-              <span className="text-sm text-gray-600">
-                {completedTasks} of {totalTasks} tasks
-              </span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className={`${getProgressBarColor()} h-2 rounded-full transition-all duration-300 ease-out`}
-                style={{ width: `${progressPercentage}%` }}
-              ></div>
-            </div>
-            <div className="mt-1 text-right">
-              <span className="text-sm text-gray-600">
-                {progressPercentage}%
-              </span>
-            </div>
-          </div>
+          <ProgressBar completedTasks={completedTasks} totalTasks={totalTasks} />
 
           {/* Task List */}
           <div className="space-y-3">
             {tasks.map((task) => (
-              <div key={task.id} className="flex items-center space-x-3 group">
-                <Checkbox
-                  checked={task.completed}
-                  onCheckedChange={() => toggleTaskCompletion(task.id)}
-                  className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 focus:ring-2"
-                />
-                <span
-                  className={`group-hover:text-gray-900 ${task.completed ? "text-gray-500 line-through" : "text-gray-700"}`}
-                >
-                  {task.text}
-                </span>
-              </div>
+              <TaskItem
+                key={task.id}
+                task={task}
+                onToggleCompletion={toggleTaskCompletion}
+              />
             ))}
           </div>
 
           {/* Add Task Form */}
-          <div className="mt-6">
-            {isAddingTask ? (
-              <div>
-                <div className="flex items-center space-x-3 mb-3">
-                  <Checkbox
-                    disabled
-                    className="w-4 h-4 text-blue-600 rounded border-gray-300 opacity-50"
-                  />
-                  <Input
-                    type="text"
-                    value={newTaskText}
-                    onChange={(e) => setNewTaskText(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="Task name"
-                    className="flex-1 border-none outline-none text-gray-700 placeholder-gray-400 focus:ring-0 shadow-none p-0"
-                    autoFocus
-                  />
-                </div>
-                <div className="flex items-center space-x-2 ml-7">
-                  <Button
-                    onClick={handleAddTask}
-                    className="px-3 py-1.5 bg-red-500 text-white text-sm rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 h-auto"
-                  >
-                    Add task
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    onClick={handleCancelTask}
-                    className="px-3 py-1.5 text-gray-500 text-sm hover:text-gray-700 focus:outline-none h-auto"
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <button
-                onClick={() => setShowModal(true)}
-                className="flex items-center space-x-2 text-gray-500 hover:text-red-500 transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add task</span>
-              </button>
-            )}
-          </div>
+          <AddTaskForm
+            isAddingTask={isAddingTask}
+            newTaskText={newTaskText}
+            onNewTaskTextChange={setNewTaskText}
+            onAddTask={handleAddTask}
+            onCancelTask={handleCancelTask}
+            onShowModal={() => setShowModal(true)}
+            onKeyDown={handleKeyDown}
+          />
         </main>
       </div>
 
       {/* Add Task Modal */}
-      <Dialog open={showModal} onOpenChange={setShowModal}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Add New Task</DialogTitle>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid gap-2">
-              <Label htmlFor="title">Task title</Label>
-              <Input
-                id="title"
-                value={modalData.title}
-                onChange={(e) =>
-                  setModalData({ ...modalData, title: e.target.value })
-                }
-                placeholder="Enter task title"
-                className="text-xs"
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="description">Task description</Label>
-              <Textarea
-                id="description"
-                value={modalData.description}
-                onChange={(e) =>
-                  setModalData({ ...modalData, description: e.target.value })
-                }
-                placeholder="Enter task description"
-                rows={3}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="priority">Priority</Label>
-              <Select
-                value={modalData.priority}
-                onValueChange={(value) =>
-                  setModalData({ ...modalData, priority: value })
-                }
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="1">1</SelectItem>
-                  <SelectItem value="2">2</SelectItem>
-                  <SelectItem value="3">3</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="size">Size</Label>
-              <Select
-                value={modalData.size}
-                onValueChange={(value) =>
-                  setModalData({ ...modalData, size: value })
-                }
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="S">S</SelectItem>
-                  <SelectItem value="M">M</SelectItem>
-                  <SelectItem value="L">L</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={handleModalCancel}>
-              Cancel
-            </Button>
-            <Button
-              onClick={handleModalSave}
-              className="bg-blue-500 hover:bg-blue-600"
-            >
-              Save
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <TaskModal
+        isOpen={showModal}
+        modalData={modalData}
+        onModalDataChange={setModalData}
+        onSave={handleModalSave}
+        onCancel={handleModalCancel}
+        onOpenChange={setShowModal}
+      />
     </div>
   );
 }
