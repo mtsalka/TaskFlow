@@ -13,6 +13,7 @@ import {
 import { TaskItem } from "@/components/TaskItem";
 import { AddTaskForm } from "@/components/AddTaskForm";
 import { TaskModal } from "@/components/TaskModal";
+import { ProgressBar } from "@/components/ProgressBar";
 
 export default function Home() {
   const [tasks, setTasks] = useState([
@@ -134,14 +135,6 @@ export default function Home() {
 
   const completedTasks = tasks.filter((task) => task.completed).length;
   const totalTasks = tasks.length;
-  const progressPercentage =
-    totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
-
-  const getProgressBarColor = () => {
-    if (progressPercentage < 50) return "bg-red-500";
-    if (progressPercentage <= 80) return "bg-yellow-500";
-    return "bg-green-500";
-  };
 
   return (
     <div className="flex h-screen bg-gray-50">
@@ -256,25 +249,10 @@ export default function Home() {
           <h1 className="text-xl font-medium text-gray-900 mb-6">Week plan</h1>
 
           {/* Progress Bar */}
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-600">Progress</span>
-              <span className="text-sm text-gray-600">
-                {completedTasks} of {totalTasks} tasks
-              </span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className={`${getProgressBarColor()} h-2 rounded-full transition-all duration-300 ease-out`}
-                style={{ width: `${progressPercentage}%` }}
-              ></div>
-            </div>
-            <div className="mt-1 text-right">
-              <span className="text-sm text-gray-600">
-                {progressPercentage}%
-              </span>
-            </div>
-          </div>
+          <ProgressBar
+            completedTasks={completedTasks}
+            totalTasks={totalTasks}
+          />
 
           {/* Task List */}
           <div className="space-y-3">
