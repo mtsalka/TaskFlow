@@ -15,23 +15,3 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
-
-export const tasks = pgTable("tasks", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  description: text("description").notNull(),
-  priority: text("priority").notNull(),
-  size: text("size").notNull(),
-  status: text("status").notNull(),
-});
-
-export const insertTaskSchema = createInsertSchema(tasks).pick({
-  name: true,
-  description: true,
-  priority: true,
-  size: true,
-  status: true,
-});
-
-export type InsertTask = z.infer<typeof insertTaskSchema>;
-export type Task = typeof tasks.$inferSelect;
