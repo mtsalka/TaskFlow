@@ -14,13 +14,6 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import ProjectTaskList from "@/components/ProjectTaskList";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 
 type Project = {
@@ -136,43 +129,41 @@ export default function Home() {
                 My Projects
               </span>
             </div>
-            <div className="ml-6 mt-1">
-              {projects.length > 0 ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start px-2 py-1.5 h-auto font-normal text-gray-700 hover:bg-gray-100"
+            <div className="ml-6 mt-1 space-y-1">
+              {projectsLoading ? (
+                <div className="text-sm text-gray-500 px-2 py-1.5">Loading...</div>
+              ) : projects.length > 0 ? (
+                <>
+                  {projects.map((project) => (
+                    <button
+                      key={project.id}
+                      onClick={() => setSelectedProject(project)}
+                      className={`w-full flex items-center space-x-2 px-2 py-1.5 rounded-md cursor-pointer transition-colors ${
+                        selectedProject?.id === project.id
+                          ? "bg-orange-50 text-orange-700"
+                          : "text-gray-700 hover:bg-gray-100"
+                      }`}
                     >
-                      <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
-                      <span>{selectedProject?.name || "My projects"}</span>
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" className="w-56">
-                    {projects.map((project) => (
-                      <DropdownMenuItem
-                        key={project.id}
-                        onClick={() => setSelectedProject(project)}
-                        className="cursor-pointer"
-                      >
-                        <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
-                        {project.name}
-                      </DropdownMenuItem>
-                    ))}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={() => setIsCreatingProject(true)}
-                      className="cursor-pointer"
-                    >
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add new project
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                      <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                      <span className="text-left">{project.name}</span>
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => setIsCreatingProject(true)}
+                    className="w-full flex items-center space-x-2 px-2 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md cursor-pointer transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Add new project</span>
+                  </button>
+                </>
               ) : (
-                <div className="text-sm text-gray-500 px-2 py-1.5">
-                  {projectsLoading ? "Loading..." : "My projects"}
-                </div>
+                <button
+                  onClick={() => setIsCreatingProject(true)}
+                  className="w-full flex items-center space-x-2 px-2 py-1.5 text-gray-600 hover:bg-gray-100 rounded-md cursor-pointer transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Add new project</span>
+                </button>
               )}
             </div>
           </div>
