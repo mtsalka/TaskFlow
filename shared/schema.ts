@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -15,6 +15,8 @@ export const tasks = pgTable("tasks", {
   priority: text("priority").notNull(),
   size: text("size").notNull(),
   status: text("status").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  completedAt: timestamp("completed_at"),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -24,6 +26,8 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export const insertTaskSchema = createInsertSchema(tasks).omit({
   id: true,
+  createdAt: true,
+  completedAt: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;

@@ -8,6 +8,20 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **Database Connection Fix (January 2025)**: Resolved WebSocket connection issues
+  - Fixed database connection by switching from WebSocket-based Pool to HTTP-based neon client  
+  - Updated `server/db.ts` to use `drizzle-orm/neon-http` instead of `drizzle-orm/neon-serverless`
+  - Application now successfully connects to PostgreSQL database and loads tasks
+  - All API endpoints working properly with 200 status codes
+
+- **Task Timestamp Fields (January 2025)**: Added creation and completion tracking
+  - Added `createdAt` timestamp field with automatic default (now()) to tasks table
+  - Added `completedAt` timestamp field (nullable) for tracking task completion time
+  - Updated schema in `shared/schema.ts` and pushed changes to database via `npm run db:push`
+  - Populated existing tasks with sample timestamps from past week (Jan 16-22, 2025)
+  - Some tasks marked with completion times for testing (tasks 3, 5, 7)
+  - Fields are database-only additions, not integrated with application code yet
+
 - **Database Integration (January 2025)**: Successfully integrated PostgreSQL database using Neon provider
   - Replaced in-memory storage with database storage implementation
   - Updated `server/storage.ts` to use `DatabaseStorage` class with Drizzle ORM
@@ -17,7 +31,7 @@ Preferred communication style: Simple, everyday language.
 - **Task Database Schema (January 2025)**: Added dedicated tasks table for future integration
   - Created `tasks` table with fields: id, name, description, priority, size, status
   - Added task-related schemas and types to `shared/schema.ts`
-  - Populated database with 7 test tasks from frontend (all marked as "Open" status)
+  - Populated database with 8 test tasks from frontend (all marked as "Open" status)
   - Database is ready for future integration with the task management interface
 
 ## System Architecture
