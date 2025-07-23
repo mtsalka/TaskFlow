@@ -77,6 +77,16 @@ export default function Home() {
     },
   });
 
+  const toggleCompletionMutation = useMutation({
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      const response = await apiRequest("PATCH", `/api/tasks/${id}/completion`, { completed });
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+    },
+  });
+
   const handleAddTask = () => {
     if (newTaskText.trim()) {
       createTaskMutation.mutate({
@@ -143,9 +153,9 @@ export default function Home() {
   const toggleTaskCompletion = (id: number) => {
     const task = tasks.find(t => t.id === id);
     if (task) {
-      updateTaskMutation.mutate({
+      toggleCompletionMutation.mutate({
         id,
-        updates: { status: task.completed ? "Open" : "Closed" }
+        completed: !task.completed
       });
     }
   };

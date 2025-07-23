@@ -16,6 +16,7 @@ export interface IStorage {
   createTask(task: InsertTask): Promise<Task>;
   updateTask(id: number, updates: Partial<InsertTask>): Promise<Task | undefined>;
   deleteTask(id: number): Promise<boolean>;
+  updateTaskCompletion(id: number, isCompleted: boolean): Promise<Task | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -67,6 +68,20 @@ export class DatabaseStorage implements IStorage {
   async deleteTask(id: number): Promise<boolean> {
     const result = await db.delete(tasks).where(eq(tasks.id, id));
     return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  async updateTaskCompletion(id: number, isCompleted: boolean): Promise<Task | undefined> {
+    const updates = {
+      status: isCompleted ? "Closed" : "Open",
+      completedAt: isCompleted ? new Date() : null,
+    };
+
+    const [task] = await db
+      .update(tasks)
+      .set(updates)
+      .where(eq(tasks.id, id))
+      .returning();
+    return task || undefined;
   }
 }
 

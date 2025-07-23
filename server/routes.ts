@@ -80,6 +80,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // PATCH /api/tasks/:id/completion - Toggle task completion status
+  app.patch("/api/tasks/:id/completion", async (req, res) => {
+    try {
+      const taskId = parseInt(req.params.id);
+      if (isNaN(taskId)) {
+        return res.status(400).json({ error: "Invalid task ID" });
+      }
+
+      const { completed } = req.body;
+      if (typeof completed !== "boolean") {
+        return res.status(400).json({ error: "Completed field must be a boolean" });
+      }
+      
+      const task = await storage.updateTaskCompletion(taskId, completed);
+      if (!task) {
+        return res.status(404).json({ error: "Task not found" });
+      }
+      
+      res.json(task);
+    } catch (error) {
+      console.error("Error updating task completion:", error);
+      res.status(500).json({ error: "Failed to update task completion" });
+    }
+  });
+
   // DELETE /api/tasks/:id - Delete a task
   app.delete("/api/tasks/:id", async (req, res) => {
     try {
