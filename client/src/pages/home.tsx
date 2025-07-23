@@ -48,6 +48,7 @@ export default function Home() {
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTaskText, setNewTaskText] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
   const [modalData, setModalData] = useState({
     title: "",
     description: "",
@@ -90,15 +91,44 @@ export default function Home() {
     }
   };
 
+  const handleEditTask = (id: number) => {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      setEditingTaskId(id);
+      setModalData({
+        title: task.text,
+        description: task.description,
+        priority: task.priority,
+        size: task.size,
+      });
+      setShowModal(true);
+    }
+  };
+
   const handleModalSave = () => {
     if (modalData.title.trim()) {
-      createTaskMutation.mutate({
-        name: modalData.title.trim(),
-        description: modalData.description,
-        priority: modalData.priority,
-        size: modalData.size,
-        status: "Open",
-      });
+      if (editingTaskId) {
+        // Editing existing task
+        updateTaskMutation.mutate({
+          id: editingTaskId,
+          updates: {
+            name: modalData.title.trim(),
+            description: modalData.description,
+            priority: modalData.priority,
+            size: modalData.size,
+          }
+        });
+        setEditingTaskId(null);
+      } else {
+        // Adding new task
+        createTaskMutation.mutate({
+          name: modalData.title.trim(),
+          description: modalData.description,
+          priority: modalData.priority,
+          size: modalData.size,
+          status: "Open",
+        });
+      }
       setModalData({ title: "", description: "", priority: "1", size: "M" });
       setShowModal(false);
     }
@@ -106,6 +136,7 @@ export default function Home() {
 
   const handleModalCancel = () => {
     setModalData({ title: "", description: "", priority: "1", size: "M" });
+    setEditingTaskId(null);
     setShowModal(false);
   };
 
@@ -264,6 +295,7 @@ export default function Home() {
                   key={task.id}
                   task={task}
                   onToggleCompletion={toggleTaskCompletion}
+                  onEditTask={handleEditTask}
                 />
               ))
             )}
@@ -276,13 +308,16 @@ export default function Home() {
             onNewTaskTextChange={setNewTaskText}
             onAddTask={handleAddTask}
             onCancelTask={handleCancelTask}
-            onShowModal={() => setShowModal(true)}
+            onShowModal={() => {
+              setEditingTaskId(null);  
+              setShowModal(true);
+            }}
             onKeyDown={handleKeyDown}
           />
         </main>
       </div>
 
-      {/* Add Task Modal */}
+      {/* Add/Edit Task Modal */}
       <TaskModal
         isOpen={showModal}
         modalData={modalData}
@@ -290,6 +325,7 @@ export default function Home() {
         onSave={handleModalSave}
         onCancel={handleModalCancel}
         onOpenChange={setShowModal}
+        isEditing={editingTaskId !== null}
       />
     </div>
   );

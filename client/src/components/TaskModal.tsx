@@ -32,6 +32,7 @@ interface TaskModalProps {
   onSave: () => void;
   onCancel: () => void;
   onOpenChange: (open: boolean) => void;
+  isEditing?: boolean;
 }
 
 export default function TaskModal({
@@ -41,14 +42,18 @@ export default function TaskModal({
   onSave,
   onCancel,
   onOpenChange,
+  isEditing = false,
 }: TaskModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Add New Task</DialogTitle>
+          <DialogTitle>{isEditing ? "Edit Task" : "Add New Task"}</DialogTitle>
           <DialogDescription>
-            Create a new task with title, description, priority, and size.
+            {isEditing 
+              ? "Update the task details below." 
+              : "Create a new task with title, description, priority, and size."
+            }
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
@@ -121,7 +126,7 @@ export default function TaskModal({
             onClick={onSave}
             className="bg-blue-500 hover:bg-blue-600"
           >
-            Save
+            {isEditing ? "Update" : "Save"}
           </Button>
         </DialogFooter>
       </DialogContent>
