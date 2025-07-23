@@ -17,6 +17,7 @@ export interface IStorage {
   
   // Task operations
   getAllTasks(): Promise<Task[]>;
+  getTasksByProject(projectId: number): Promise<Task[]>;
   getTask(id: number): Promise<Task | undefined>;
   createTask(task: InsertTask): Promise<Task>;
   updateTask(id: number, updates: Partial<InsertTask>): Promise<Task | undefined>;
@@ -64,6 +65,10 @@ export class DatabaseStorage implements IStorage {
   // Task operations
   async getAllTasks(): Promise<Task[]> {
     return await db.select().from(tasks);
+  }
+
+  async getTasksByProject(projectId: number): Promise<Task[]> {
+    return await db.select().from(tasks).where(eq(tasks.projectId, projectId));
   }
 
   async getTask(id: number): Promise<Task | undefined> {

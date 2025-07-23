@@ -29,12 +29,17 @@ const mapFrontendToDbTask = (task: { text: string; completed: boolean; descripti
 
 interface ProjectTaskListProps {
   projectName: string;
+  projectId: number;
 }
 
-export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
-  // Fetch tasks from database
+export default function ProjectTaskList({ projectName, projectId }: ProjectTaskListProps) {
+  // Fetch tasks from database for this specific project
   const { data: dbTasks = [], isLoading, error } = useQuery<Task[]>({
-    queryKey: ["/api/tasks"],
+    queryKey: ["/api/tasks", "project", projectId],
+    queryFn: async () => {
+      const response = await fetch(`/api/tasks?projectId=${projectId}`);
+      return response.json();
+    },
   });
 
   // Convert database tasks to frontend format
@@ -54,11 +59,11 @@ export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
   // Mutations for task operations
   const createTaskMutation = useMutation({
     mutationFn: async (taskData: { name: string; description: string; priority: string; size: string; status: string }) => {
-      const response = await apiRequest("POST", "/api/tasks", taskData);
+      const response = await apiRequest("POST", "/api/tasks", { ...taskData, projectId });
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks", "project", projectId] });
     },
   });
 
@@ -68,7 +73,7 @@ export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks", "project", projectId] });
     },
   });
 
@@ -78,7 +83,7 @@ export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks", "project", projectId] });
     },
   });
 
@@ -88,7 +93,7 @@ export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks", "project", projectId] });
     },
   });
 

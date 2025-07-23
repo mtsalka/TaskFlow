@@ -55,11 +55,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Task routes
   
-  // GET /api/tasks - Get all tasks
+  // GET /api/tasks - Get all tasks (optionally filtered by project)
   app.get("/api/tasks", async (req, res) => {
     try {
-      const tasks = await storage.getAllTasks();
-      res.json(tasks);
+      const { projectId } = req.query;
+      
+      if (projectId) {
+        const projectIdNum = parseInt(projectId as string);
+        if (isNaN(projectIdNum)) {
+          return res.status(400).json({ error: "Invalid project ID" });
+        }
+        const tasks = await storage.getTasksByProject(projectIdNum);
+        res.json(tasks);
+      } else {
+        const tasks = await storage.getAllTasks();
+        res.json(tasks);
+      }
     } catch (error) {
       console.error("Error fetching tasks:", error);
       res.status(500).json({ error: "Failed to fetch tasks" });
