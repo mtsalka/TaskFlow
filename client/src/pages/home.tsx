@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import {
   Search,
   Inbox,
@@ -14,70 +15,38 @@ import TaskItem from "@/components/TaskItem";
 import AddTaskForm from "@/components/AddTaskForm";
 import TaskModal from "@/components/TaskModal";
 import ProgressBar from "@/components/ProgressBar";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import type { Task } from "@shared/schema";
+
+// Utility functions to map between frontend and database structures
+const mapDbTaskToFrontend = (dbTask: Task) => ({
+  id: dbTask.id,
+  text: dbTask.name,
+  completed: dbTask.status === "Closed",
+  description: dbTask.description,
+  priority: dbTask.priority,
+  size: dbTask.size,
+});
+
+const mapFrontendToDbTask = (task: { text: string; completed: boolean; description: string; priority: string; size: string }) => ({
+  name: task.text,
+  status: task.completed ? "Closed" : "Open",
+  description: task.description,
+  priority: task.priority,
+  size: task.size,
+});
 
 export default function Home() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      text: "Finalise yearly strategy slides",
-      completed: false,
-      description: "",
-      priority: "1",
-      size: "M",
-    },
-    {
-      id: 2,
-      text: "Write a PRD for Smart selection feature",
-      completed: false,
-      description: "",
-      priority: "2",
-      size: "L",
-    },
-    {
-      id: 3,
-      text: "Read and comment Kate's PRD on analytics dashboard",
-      completed: false,
-      description: "",
-      priority: "1",
-      size: "S",
-    },
-    {
-      id: 4,
-      text: "Prepare speaking notes for the monday's internal conference",
-      completed: false,
-      description: "",
-      priority: "3",
-      size: "M",
-    },
-    {
-      id: 5,
-      text: "Prepare sprint planning",
-      completed: false,
-      description: "",
-      priority: "2",
-      size: "L",
-    },
-    {
-      id: 6,
-      text: "Set up the A/B experiment for new map widget",
-      completed: false,
-      description: "",
-      priority: "1",
-      size: "M",
-    },
-    {
-      id: 7,
-      text: "Clean up notes after the AI training",
-      completed: false,
-      description: "",
-      priority: "3",
-      size: "S",
-    },
-  ]);
+  // Fetch tasks from database
+  const { data: dbTasks = [], isLoading, error } = useQuery<Task[]>({
+    queryKey: ["/api/tasks"],
+  });
+
+  // Convert database tasks to frontend format
+  const tasks = dbTasks.map(mapDbTaskToFrontend);
 
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTaskText, setNewTaskText] = useState("");
-  const [nextId, setNextId] = useState(8);
   const [showModal, setShowModal] = useState(false);
   const [modalData, setModalData] = useState({
     title: "",
@@ -86,20 +55,36 @@ export default function Home() {
     size: "M",
   });
 
+  // Mutations for task operations
+  const createTaskMutation = useMutation({
+    mutationFn: async (taskData: { name: string; description: string; priority: string; size: string; status: string }) => {
+      const response = await apiRequest("POST", "/api/tasks", taskData);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+    },
+  });
+
+  const updateTaskMutation = useMutation({
+    mutationFn: async ({ id, updates }: { id: number; updates: Partial<{ name: string; description: string; priority: string; size: string; status: string }> }) => {
+      const response = await apiRequest("PATCH", `/api/tasks/${id}`, updates);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+    },
+  });
+
   const handleAddTask = () => {
     if (newTaskText.trim()) {
-      setTasks([
-        ...tasks,
-        {
-          id: nextId,
-          text: newTaskText.trim(),
-          completed: false,
-          description: "",
-          priority: "1",
-          size: "M",
-        },
-      ]);
-      setNextId(nextId + 1);
+      createTaskMutation.mutate({
+        name: newTaskText.trim(),
+        description: "",
+        priority: "1",
+        size: "M",
+        status: "Open",
+      });
       setNewTaskText("");
       setIsAddingTask(false);
     }
@@ -107,18 +92,13 @@ export default function Home() {
 
   const handleModalSave = () => {
     if (modalData.title.trim()) {
-      setTasks([
-        ...tasks,
-        {
-          id: nextId,
-          text: modalData.title.trim(),
-          completed: false,
-          description: modalData.description,
-          priority: modalData.priority,
-          size: modalData.size,
-        },
-      ]);
-      setNextId(nextId + 1);
+      createTaskMutation.mutate({
+        name: modalData.title.trim(),
+        description: modalData.description,
+        priority: modalData.priority,
+        size: modalData.size,
+        status: "Open",
+      });
       setModalData({ title: "", description: "", priority: "1", size: "M" });
       setShowModal(false);
     }
@@ -130,11 +110,13 @@ export default function Home() {
   };
 
   const toggleTaskCompletion = (id: number) => {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
-    );
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      updateTaskMutation.mutate({
+        id,
+        updates: { status: task.completed ? "Open" : "Closed" }
+      });
+    }
   };
 
   const completedTasks = tasks.filter((task) => task.completed).length;
@@ -272,13 +254,19 @@ export default function Home() {
 
           {/* Task List */}
           <div className="space-y-3">
-            {tasks.map((task) => (
-              <TaskItem
-                key={task.id}
-                task={task}
-                onToggleCompletion={toggleTaskCompletion}
-              />
-            ))}
+            {isLoading ? (
+              <div className="text-gray-500">Loading tasks...</div>
+            ) : error ? (
+              <div className="text-red-500">Error loading tasks</div>
+            ) : (
+              tasks.map((task) => (
+                <TaskItem
+                  key={task.id}
+                  task={task}
+                  onToggleCompletion={toggleTaskCompletion}
+                />
+              ))
+            )}
           </div>
 
           {/* Add Task Form */}
