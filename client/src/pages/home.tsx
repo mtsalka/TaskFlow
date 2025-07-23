@@ -26,6 +26,8 @@ const mapDbTaskToFrontend = (dbTask: Task) => ({
   description: dbTask.description,
   priority: dbTask.priority,
   size: dbTask.size,
+  createdAt: dbTask.createdAt,
+  completedAt: dbTask.completedAt,
 });
 
 const mapFrontendToDbTask = (task: { text: string; completed: boolean; description: string; priority: string; size: string }) => ({
@@ -160,8 +162,46 @@ export default function Home() {
     }
   };
 
+  // Calculate completion statistics
   const completedTasks = tasks.filter((task) => task.completed).length;
   const totalTasks = tasks.length;
+  
+  // Calculate average completion time
+  const calculateAverageCompletionTime = () => {
+    const completedTasksWithTimes = tasks.filter(task => 
+      task.completed && task.createdAt && task.completedAt
+    );
+    
+    if (completedTasksWithTimes.length === 0) {
+      return null;
+    }
+    
+    const totalCompletionTime = completedTasksWithTimes.reduce((total, task) => {
+      const createdAt = new Date(task.createdAt!);
+      const completedAt = new Date(task.completedAt!);
+      const completionTime = completedAt.getTime() - createdAt.getTime();
+      return total + completionTime;
+    }, 0);
+    
+    const averageMs = totalCompletionTime / completedTasksWithTimes.length;
+    
+    // Format the time appropriately
+    if (averageMs >= 24 * 60 * 60 * 1000) {
+      // More than 1 day - show in days
+      const days = averageMs / (24 * 60 * 60 * 1000);
+      return `${days.toFixed(1)}d`;
+    } else if (averageMs >= 60 * 60 * 1000) {
+      // More than 1 hour but less than 1 day - show in hours
+      const hours = averageMs / (60 * 60 * 1000);
+      return `${hours.toFixed(1)}h`;
+    } else {
+      // Less than 1 hour - show in minutes
+      const minutes = averageMs / (60 * 1000);
+      return `${Math.round(minutes)}min`;
+    }
+  };
+  
+  const averageCompletionTime = calculateAverageCompletionTime();
 
   const handleCancelTask = () => {
     setNewTaskText("");
@@ -291,7 +331,11 @@ export default function Home() {
           <h1 className="text-xl font-medium text-gray-900 mb-6">Week plan</h1>
 
           {/* Progress Bar */}
-          <ProgressBar completedTasks={completedTasks} totalTasks={totalTasks} />
+          <ProgressBar 
+            completedTasks={completedTasks} 
+            totalTasks={totalTasks} 
+            averageCompletionTime={averageCompletionTime}
+          />
 
           {/* Task List */}
           <div className="space-y-3">

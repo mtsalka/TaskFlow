@@ -1,9 +1,10 @@
 interface ProgressBarProps {
   completedTasks: number;
   totalTasks: number;
+  averageCompletionTime?: string | null;
 }
 
-export default function ProgressBar({ completedTasks, totalTasks }: ProgressBarProps) {
+export default function ProgressBar({ completedTasks, totalTasks, averageCompletionTime }: ProgressBarProps) {
   const progressPercentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
   const getProgressBarColor = () => {
@@ -17,7 +18,7 @@ export default function ProgressBar({ completedTasks, totalTasks }: ProgressBarP
       <div className="flex items-center justify-between mb-2">
         <span className="text-sm text-gray-600">Progress</span>
         <span className="text-sm text-gray-600">
-          {completedTasks} of {totalTasks} tasks
+          {completedTasks} of {totalTasks} tasks{averageCompletionTime ? `, average time = ${averageCompletionTime}` : ''}
         </span>
       </div>
       <div className="w-full bg-gray-200 rounded-full h-2">
