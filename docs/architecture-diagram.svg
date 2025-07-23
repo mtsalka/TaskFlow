@@ -1,0 +1,154 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1000" height="700" fill="#f8f9fa"/>
+  
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#333">
+    Task Management Application Architecture
+  </text>
+  
+  <!-- Frontend Layer -->
+  <g id="frontend">
+    <!-- Frontend Container -->
+    <rect x="50" y="80" width="900" height="180" fill="#e3f2fd" stroke="#1976d2" stroke-width="2" rx="10"/>
+    <text x="70" y="105" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1976d2">
+      Frontend Layer (React + TypeScript)
+    </text>
+    
+    <!-- Home Component -->
+    <rect x="80" y="120" width="160" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
+    <text x="90" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Home Component</text>
+    <text x="90" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• Project List</text>
+    <text x="90" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Project Selection</text>
+    <text x="90" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• Navigation</text>
+    <text x="90" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• Create Project Form</text>
+    <text x="90" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• Header Breadcrumbs</text>
+    
+    <!-- ProjectTaskList Component -->
+    <rect x="280" y="120" width="180" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
+    <text x="290" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">ProjectTaskList</text>
+    <text x="290" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• Task Display & Filtering</text>
+    <text x="290" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Progress Bar</text>
+    <text x="290" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• Completion Statistics</text>
+    <text x="290" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• Average Time Calc</text>
+    <text x="290" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• Task CRUD Operations</text>
+    
+    <!-- UI Components -->
+    <rect x="500" y="120" width="160" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
+    <text x="510" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">UI Components</text>
+    <text x="510" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• TaskItem</text>
+    <text x="510" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• AddTaskForm</text>
+    <text x="510" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• TaskModal</text>
+    <text x="510" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• ProgressBar</text>
+    <text x="510" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• shadcn/ui Library</text>
+    
+    <!-- State Management -->
+    <rect x="700" y="120" width="160" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
+    <text x="710" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">State Management</text>
+    <text x="710" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• React Query</text>
+    <text x="710" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Caching & Sync</text>
+    <text x="710" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• Mutations</text>
+    <text x="710" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• React State</text>
+    <text x="710" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• Project Selection</text>
+  </g>
+  
+  <!-- API Layer -->
+  <g id="api">
+    <!-- API Container -->
+    <rect x="50" y="290" width="900" height="140" fill="#fff3e0" stroke="#f57c00" stroke-width="2" rx="10"/>
+    <text x="70" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#f57c00">
+      API Layer (Express.js + TypeScript)
+    </text>
+    
+    <!-- Project Routes -->
+    <rect x="80" y="330" width="200" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="90" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Project Routes</text>
+    <text x="90" y="370" font-family="Arial, sans-serif" font-size="12" fill="#666">GET /api/projects</text>
+    <text x="90" y="385" font-family="Arial, sans-serif" font-size="12" fill="#666">GET /api/projects/:id</text>
+    <text x="90" y="400" font-family="Arial, sans-serif" font-size="12" fill="#666">POST /api/projects</text>
+    
+    <!-- Task Routes -->
+    <rect x="320" y="330" width="220" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="330" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Task Routes</text>
+    <text x="330" y="370" font-family="Arial, sans-serif" font-size="12" fill="#666">GET /api/tasks?projectId=X</text>
+    <text x="330" y="385" font-family="Arial, sans-serif" font-size="12" fill="#666">POST /api/tasks</text>
+    <text x="330" y="400" font-family="Arial, sans-serif" font-size="12" fill="#666">PATCH /api/tasks/:id</text>
+    
+    <!-- Validation & Middleware -->
+    <rect x="580" y="330" width="280" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="590" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Validation & Middleware</text>
+    <text x="590" y="370" font-family="Arial, sans-serif" font-size="12" fill="#666">• Zod Schema Validation</text>
+    <text x="590" y="385" font-family="Arial, sans-serif" font-size="12" fill="#666">• Error Handling</text>
+    <text x="590" y="400" font-family="Arial, sans-serif" font-size="12" fill="#666">• Request/Response Logging</text>
+  </g>
+  
+  <!-- Service Layer -->
+  <g id="service">
+    <!-- Service Container -->
+    <rect x="50" y="460" width="900" height="100" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="10"/>
+    <text x="70" y="485" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#7b1fa2">
+      Service Layer (Storage Interface)
+    </text>
+    
+    <!-- Storage Interface -->
+    <rect x="80" y="500" width="800" height="40" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="5"/>
+    <text x="90" y="520" font-family="Arial, sans-serif" font-size="12" fill="#666">
+      IStorage Interface: getAllProjects() • getProject() • createProject() • getAllTasks() • getTasksByProject() • createTask() • updateTask() • deleteTask()
+    </text>
+  </g>
+  
+  <!-- Database Layer -->
+  <g id="database">
+    <!-- Database Container -->
+    <rect x="50" y="590" width="900" height="100" fill="#e8f5e8" stroke="#388e3c" stroke-width="2" rx="10"/>
+    <text x="70" y="615" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#388e3c">
+      Database Layer (Relational Database + ORM)
+    </text>
+    
+    <!-- Users Table -->
+    <rect x="80" y="630" width="160" height="50" fill="#fff" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="90" y="645" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Users Table</text>
+    <text x="90" y="660" font-family="Arial, sans-serif" font-size="11" fill="#666">id, username, password</text>
+    <text x="90" y="673" font-family="Arial, sans-serif" font-size="11" fill="#666">(Authentication ready)</text>
+    
+    <!-- Projects Table -->
+    <rect x="280" y="630" width="160" height="50" fill="#fff" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="290" y="645" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Projects Table</text>
+    <text x="290" y="660" font-family="Arial, sans-serif" font-size="11" fill="#666">id, name</text>
+    
+    <!-- Tasks Table -->
+    <rect x="480" y="630" width="200" height="50" fill="#fff" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="490" y="645" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Tasks Table</text>
+    <text x="490" y="660" font-family="Arial, sans-serif" font-size="11" fill="#666">id, projectId, name, description</text>
+    <text x="490" y="673" font-family="Arial, sans-serif" font-size="11" fill="#666">priority, size, status, timestamps</text>
+    
+    <!-- ORM Layer -->
+    <rect x="720" y="630" width="140" height="50" fill="#fff" stroke="#388e3c" stroke-width="1" rx="5"/>
+    <text x="730" y="645" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">ORM Layer</text>
+    <text x="730" y="660" font-family="Arial, sans-serif" font-size="11" fill="#666">• Drizzle ORM</text>
+    <text x="730" y="673" font-family="Arial, sans-serif" font-size="11" fill="#666">• Relations & Queries</text>
+  </g>
+  
+  <!-- Data Flow Arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- Frontend to API -->
+  <line x1="500" y1="260" x2="500" y2="290" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="510" y="280" font-family="Arial, sans-serif" font-size="11" fill="#666">HTTP Requests</text>
+  
+  <!-- API to Service -->
+  <line x1="500" y1="430" x2="500" y2="460" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="510" y="450" font-family="Arial, sans-serif" font-size="11" fill="#666">Method Calls</text>
+  
+  <!-- Service to Database -->
+  <line x1="500" y1="560" x2="500" y2="590" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="510" y="580" font-family="Arial, sans-serif" font-size="11" fill="#666">SQL Queries</text>
+  
+  <!-- Relations between tables -->
+  <line x1="440" y1="655" x2="480" y2="655" stroke="#4caf50" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="445" y="650" font-family="Arial, sans-serif" font-size="10" fill="#4caf50">1:N</text>
+</svg>

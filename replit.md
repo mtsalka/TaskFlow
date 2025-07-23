@@ -8,6 +8,20 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **Architecture Documentation (January 2025)**: Created comprehensive system architecture diagram
+  - Added SVG architecture diagram showing all system layers and components
+  - Documented four-layer architecture: Frontend, API, Service, Database
+  - Detailed component relationships, data flow, and API endpoints
+  - Added textual architecture overview with technical implementation details
+
+- **Project UI Implementation (January 2025)**: Completed multi-project user interface
+  - Replaced dropdown with clean project list in sidebar navigation
+  - Added project selection highlighting with orange background for active project
+  - Moved "Add new project" button to bottom of project list for better UX
+  - Implemented project-specific task filtering with proper API integration
+  - Updated ProjectTaskList component to accept project ID for task filtering
+  - Added project creation modal with inline form and validation
+
 - **Projects Implementation (January 2025)**: Added multi-project support to task management system
   - Created `projects` table with id and name fields for organizing tasks by project
   - Added foreign key relationship from tasks to projects (project_id column)
@@ -15,6 +29,7 @@ Preferred communication style: Simple, everyday language.
   - Created "Week plan" project and linked all 9 existing tasks to it
   - Added project CRUD operations to storage interface and API routes
   - Backend now supports `/api/projects` endpoints for project management
+  - Enhanced API with `/api/tasks?projectId=X` for project-specific task queries
   - Task completion feature working correctly after component refactoring
 
 - **Component Refactoring (January 2025)**: Extracted reusable ProjectTaskList component
@@ -37,6 +52,46 @@ Preferred communication style: Simple, everyday language.
   - All API endpoints working properly with 200 status codes
 
 ## System Architecture
+
+![Architecture Diagram](docs/architecture-diagram.svg)
+
+### Architecture Overview
+
+The application follows a layered architecture pattern with clear separation of concerns across four main layers:
+
+#### Frontend Layer (React + TypeScript)
+The user interface is built with React and consists of several key components:
+- **Home Component**: Manages project listing, selection, navigation, and project creation forms
+- **ProjectTaskList Component**: Handles task display, filtering by project, progress tracking, completion statistics, and all task CRUD operations
+- **UI Components**: Reusable components including TaskItem, AddTaskForm, TaskModal, ProgressBar, and the shadcn/ui component library
+- **State Management**: Uses React Query for server state management, caching, and synchronization, plus React state for local UI state like project selection
+
+#### API Layer (Express.js + TypeScript)
+RESTful API endpoints provide data access:
+- **Project Routes**: GET /api/projects (list all), GET /api/projects/:id (single project), POST /api/projects (create new)
+- **Task Routes**: GET /api/tasks?projectId=X (filtered by project), POST /api/tasks (create), PATCH /api/tasks/:id (update)
+- **Validation & Middleware**: Zod schema validation for type safety, comprehensive error handling, and request/response logging
+
+#### Service Layer (Storage Interface)
+Abstracted data access through the IStorage interface provides:
+- Project operations: getAllProjects(), getProject(), createProject()
+- Task operations: getAllTasks(), getTasksByProject(), createTask(), updateTask(), deleteTask()
+- Clean separation between business logic and data persistence
+
+#### Database Layer (Relational Database + ORM)
+Persistent data storage with three main tables:
+- **Users Table**: id, username, password (authentication infrastructure ready)
+- **Projects Table**: id, name (simple project structure)
+- **Tasks Table**: id, projectId (foreign key), name, description, priority, size, status, createdAt, completedAt timestamps
+- **ORM Layer**: Drizzle ORM handles type-safe queries, relations (1:N between projects and tasks), and schema management
+
+#### Data Flow
+1. **Frontend** makes HTTP requests to API endpoints
+2. **API Layer** validates requests and calls service methods
+3. **Service Layer** executes business logic and makes SQL queries
+4. **Database** returns data through ORM back up the stack
+
+This architecture ensures maintainability, type safety, and clear separation of concerns while supporting the multi-project task management functionality.
 
 ### Frontend Architecture
 - **Framework**: React 18 with TypeScript
