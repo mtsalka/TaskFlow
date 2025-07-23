@@ -73,8 +73,8 @@ export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
   });
 
   const toggleCompletionMutation = useMutation({
-    mutationFn: async (id: number) => {
-      const response = await apiRequest("PATCH", `/api/tasks/${id}/completion`, {});
+    mutationFn: async ({ id, completed }: { id: number; completed: boolean }) => {
+      const response = await apiRequest("PATCH", `/api/tasks/${id}/completion`, { completed });
       return response.json();
     },
     onSuccess: () => {
@@ -155,7 +155,10 @@ export default function ProjectTaskList({ projectName }: ProjectTaskListProps) {
   };
 
   const toggleTaskCompletion = (id: number) => {
-    toggleCompletionMutation.mutate(id);
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      toggleCompletionMutation.mutate({ id, completed: !task.completed });
+    }
   };
 
   const handleEditTask = (id: number) => {
