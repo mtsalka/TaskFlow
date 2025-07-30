@@ -8,6 +8,7 @@ import {
   Share,
   Eye,
   MoreHorizontal,
+  Edit2,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -25,6 +26,8 @@ export default function Home() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState("");
+  const [isEditingProjectName, setIsEditingProjectName] = useState(false);
+  const [editingProjectName, setEditingProjectName] = useState("");
 
   // Fetch all projects
   const { data: projects = [], isLoading: projectsLoading } = useQuery<Project[]>({
@@ -49,6 +52,24 @@ export default function Home() {
     },
   });
 
+  // Update project mutation
+  const updateProjectMutation = useMutation({
+    mutationFn: async ({ id, name }: { id: number; name: string }) => {
+      const response = await fetch(`/api/projects/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+      return response.json();
+    },
+    onSuccess: (updatedProject) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
+      setSelectedProject(updatedProject);
+      setIsEditingProjectName(false);
+      setEditingProjectName("");
+    },
+  });
+
   // Set first project as selected when projects are loaded
   useEffect(() => {
     if (projects.length > 0 && !selectedProject) {
@@ -60,6 +81,27 @@ export default function Home() {
     if (newProjectName.trim()) {
       createProjectMutation.mutate(newProjectName.trim());
     }
+  };
+
+  const handleStartEditingProject = () => {
+    if (selectedProject) {
+      setEditingProjectName(selectedProject.name);
+      setIsEditingProjectName(true);
+    }
+  };
+
+  const handleSaveProjectName = () => {
+    if (selectedProject && editingProjectName.trim() && editingProjectName.trim() !== selectedProject.name) {
+      updateProjectMutation.mutate({ id: selectedProject.id, name: editingProjectName.trim() });
+    } else {
+      setIsEditingProjectName(false);
+      setEditingProjectName("");
+    }
+  };
+
+  const handleCancelEditingProject = () => {
+    setIsEditingProjectName(false);
+    setEditingProjectName("");
   };
   return (
     <div className="flex h-screen bg-gray-50">
@@ -176,7 +218,31 @@ export default function Home() {
         {selectedProject && (
           <header className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <span className="text-gray-500">My Projects / {selectedProject.name}</span>
+              <span className="text-gray-500">My Projects / </span>
+              {isEditingProjectName ? (
+                <div className="flex items-center space-x-2">
+                  <Input
+                    value={editingProjectName}
+                    onChange={(e) => setEditingProjectName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleSaveProjectName();
+                      if (e.key === "Escape") handleCancelEditingProject();
+                    }}
+                    onBlur={handleSaveProjectName}
+                    className="h-6 px-2 text-sm border-gray-300 focus:border-orange-500 focus:ring-orange-500"
+                    style={{ width: `${Math.max(editingProjectName.length * 8 + 32, 120)}px` }}
+                    autoFocus
+                  />
+                </div>
+              ) : (
+                <div 
+                  className="group flex items-center space-x-1 cursor-pointer hover:bg-gray-50 px-1 py-0.5 rounded"
+                  onClick={handleStartEditingProject}
+                >
+                  <span className="text-gray-900">{selectedProject.name}</span>
+                  <Edit2 className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              )}
             </div>
             <div className="flex items-center space-x-4">
               <button className="text-gray-500 hover:text-gray-700 flex items-center space-x-1">

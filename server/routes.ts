@@ -53,6 +53,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // PATCH /api/projects/:id - Update a project
+  app.patch("/api/projects/:id", async (req, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      if (isNaN(projectId)) {
+        return res.status(400).json({ error: "Invalid project ID" });
+      }
+
+      // Validate partial update data
+      const partialProjectSchema = insertProjectSchema.partial();
+      const validatedData = partialProjectSchema.parse(req.body);
+      
+      const project = await storage.updateProject(projectId, validatedData);
+      if (!project) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+      
+      res.json(project);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid project data", details: error.errors });
+      }
+      console.error("Error updating project:", error);
+      res.status(500).json({ error: "Failed to update project" });
+    }
+  });
+
   // Task routes
   
   // GET /api/tasks - Get all tasks (optionally filtered by project)
