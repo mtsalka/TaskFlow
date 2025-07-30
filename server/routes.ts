@@ -80,6 +80,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // GET /api/project_completeness - Get project completion statistics
+  app.get("/api/project_completeness", async (req, res) => {
+    try {
+      const { project: projectName } = req.query;
+      
+      if (!projectName || typeof projectName !== "string") {
+        return res.status(400).json({ error: "Project name parameter is required" });
+      }
+
+      // Find project by name
+      const projects = await storage.getAllProjects();
+      const project = projects.find(p => p.name === projectName);
+      
+      if (!project) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+
+      // Get tasks for this project
+      const tasks = await storage.getTasksByProject(project.id);
+      const totalTasks = tasks.length;
+      const completedTasks = tasks.filter(task => task.completedAt !== null).length;
+
+      res.json({
+        project: projectName,
+        done: `${completedTasks}/${totalTasks}`
+      });
+    } catch (error) {
+      console.error("Error fetching project completeness:", error);
+      res.status(500).json({ error: "Failed to fetch project completeness" });
+    }
+  });
+
   // Task routes
   
   // GET /api/tasks - Get all tasks (optionally filtered by project)

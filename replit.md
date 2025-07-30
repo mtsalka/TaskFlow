@@ -8,6 +8,27 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+- **Project Completeness API (January 2025)**: Added GET /api/project_completeness endpoint
+  - Input parameter: project=name (project name as query parameter)
+  - Returns JSON with project name and completion ratio (e.g., {"project":"Week plan","done":"5/6"})
+  - Handles project not found with {"error":"Project not found"} response
+  - Validates required parameter with appropriate error messages
+  - Uses completedAt field to determine task completion status
+
+- **Task Deletion Feature (January 2025)**: Implemented task deletion with cross icon
+  - Added cross (X) icon on hover for each task in the task list
+  - Clicking cross icon deletes task from both UI and database immediately
+  - Fixed DELETE API response handling (204 no content)
+  - Added proper cache invalidation for real-time UI updates
+
+- **Project Name Editing (January 2025)**: Added inline project name editing functionality
+  - Edit pencil icon appears on hover in both header and sidebar project list
+  - Clicking enables inline editing with input field auto-focus
+  - Enter saves, Escape cancels, blur also saves changes
+  - Added PATCH /api/projects/:id endpoint for project updates
+  - Empty names are not saved (validation included)
+  - Real-time UI updates with proper state management
+
 - **Architecture Documentation (January 2025)**: Created comprehensive system architecture diagram
   - Added SVG architecture diagram showing all system layers and components
   - Documented four-layer architecture: Frontend, API, Service, Database
