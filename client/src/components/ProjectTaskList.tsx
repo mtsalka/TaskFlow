@@ -90,7 +90,8 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
   const deleteTaskMutation = useMutation({
     mutationFn: async (id: number) => {
       const response = await apiRequest("DELETE", `/api/tasks/${id}`, {});
-      return response.json();
+      // DELETE returns 204 with no content, so we don't try to parse JSON
+      return { success: true };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/tasks", "project", projectId] });
