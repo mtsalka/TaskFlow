@@ -22,7 +22,7 @@
     <text x="90" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Project Selection</text>
     <text x="90" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• Navigation</text>
     <text x="90" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• Create Project Form</text>
-    <text x="90" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• Header Breadcrumbs</text>
+    <text x="90" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• Inline Edit (Pencil Icon)</text>
     
     <!-- ProjectTaskList Component -->
     <rect x="280" y="120" width="180" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
@@ -36,7 +36,7 @@
     <!-- UI Components -->
     <rect x="500" y="120" width="160" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
     <text x="510" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">UI Components</text>
-    <text x="510" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• TaskItem</text>
+    <text x="510" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• TaskItem (Delete X)</text>
     <text x="510" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• AddTaskForm</text>
     <text x="510" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• TaskModal</text>
     <text x="510" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• ProgressBar</text>
@@ -62,26 +62,35 @@
     
     <!-- Project Routes -->
     <rect x="80" y="330" width="200" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
-    <text x="90" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Project Routes</text>
-    <text x="90" y="370" font-family="Arial, sans-serif" font-size="12" fill="#666">GET /api/projects</text>
-    <text x="90" y="385" font-family="Arial, sans-serif" font-size="12" fill="#666">GET /api/projects/:id</text>
-    <text x="90" y="400" font-family="Arial, sans-serif" font-size="12" fill="#666">POST /api/projects</text>
+    <text x="90" y="345" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333">Project Routes</text>
+    <text x="90" y="360" font-family="Arial, sans-serif" font-size="11" fill="#666">GET /api/projects</text>
+    <text x="90" y="375" font-family="Arial, sans-serif" font-size="11" fill="#666">GET /api/projects/:id</text>
+    <text x="90" y="390" font-family="Arial, sans-serif" font-size="11" fill="#666">POST /api/projects</text>
+    <text x="90" y="405" font-family="Arial, sans-serif" font-size="11" fill="#666">PATCH /api/projects/:id</text>
     
     <!-- Task Routes -->
-    <rect x="320" y="330" width="240" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <rect x="320" y="330" width="200" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
     <text x="330" y="345" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333">Task Routes</text>
-    <text x="330" y="360" font-family="Arial, sans-serif" font-size="10" fill="#666">GET /api/tasks?projectId=X • GET /api/tasks/:id</text>
-    <text x="330" y="375" font-family="Arial, sans-serif" font-size="10" fill="#666">POST /api/tasks • PATCH /api/tasks/:id</text>
-    <text x="330" y="390" font-family="Arial, sans-serif" font-size="10" fill="#666">PATCH /api/tasks/:id/completion</text>
+    <text x="330" y="360" font-family="Arial, sans-serif" font-size="10" fill="#666">GET /api/tasks?projectId=X</text>
+    <text x="330" y="375" font-family="Arial, sans-serif" font-size="10" fill="#666">POST /api/tasks</text>
+    <text x="330" y="390" font-family="Arial, sans-serif" font-size="10" fill="#666">PATCH /api/tasks/:id</text>
     <text x="330" y="405" font-family="Arial, sans-serif" font-size="10" fill="#666">DELETE /api/tasks/:id</text>
     
+    <!-- Analytics Routes -->
+    <rect x="540" y="330" width="160" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="550" y="345" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333">Analytics Routes</text>
+    <text x="550" y="365" font-family="Arial, sans-serif" font-size="11" fill="#666">GET /api/project_completeness</text>
+    <text x="550" y="380" font-family="Arial, sans-serif" font-size="10" fill="#666">?project=name parameter</text>
+    <text x="550" y="395" font-family="Arial, sans-serif" font-size="10" fill="#666">Returns completion ratio</text>
+    <text x="550" y="410" font-family="Arial, sans-serif" font-size="10" fill="#666">{"project":"name","done":"X/Y"}</text>
+    
     <!-- Validation & Middleware -->
-    <rect x="580" y="330" width="260" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
-    <text x="590" y="345" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333">Validation & Middleware</text>
-    <text x="590" y="365" font-family="Arial, sans-serif" font-size="11" fill="#666">• Zod Schema Validation</text>
-    <text x="590" y="380" font-family="Arial, sans-serif" font-size="11" fill="#666">• Comprehensive Error Handling</text>
-    <text x="590" y="395" font-family="Arial, sans-serif" font-size="11" fill="#666">• Request/Response Logging</text>
-    <text x="590" y="410" font-family="Arial, sans-serif" font-size="11" fill="#666">• HTTP Status Code Management</text>
+    <rect x="720" y="330" width="160" height="80" fill="#fff" stroke="#f57c00" stroke-width="1" rx="5"/>
+    <text x="730" y="345" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#333">Validation</text>
+    <text x="730" y="365" font-family="Arial, sans-serif" font-size="11" fill="#666">• Zod Schema Validation</text>
+    <text x="730" y="380" font-family="Arial, sans-serif" font-size="11" fill="#666">• Error Handling</text>
+    <text x="730" y="395" font-family="Arial, sans-serif" font-size="11" fill="#666">• Request Logging</text>
+    <text x="730" y="410" font-family="Arial, sans-serif" font-size="11" fill="#666">• Status Code Mgmt</text>
   </g>
   
   <!-- Service Layer -->
@@ -95,7 +104,7 @@
     <!-- Storage Interface -->
     <rect x="80" y="500" width="800" height="50" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="5"/>
     <text x="90" y="515" font-family="Arial, sans-serif" font-size="11" fill="#666">
-      IStorage Interface: getAllProjects() • getProject() • createProject() • getAllTasks() • getTasksByProject() • getTask()
+      IStorage Interface: getAllProjects() • getProject() • createProject() • updateProject() • getAllTasks() • getTasksByProject()
     </text>
     <text x="90" y="530" font-family="Arial, sans-serif" font-size="11" fill="#666">
       createTask() • updateTask() • updateTaskCompletion() • deleteTask() • getUserByUsername() • createUser()

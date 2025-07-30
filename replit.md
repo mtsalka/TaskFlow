@@ -89,13 +89,14 @@ The user interface is built with React and consists of several key components:
 
 #### API Layer (Express.js + TypeScript)
 RESTful API endpoints provide data access:
-- **Project Routes**: GET /api/projects (list all), GET /api/projects/:id (single project), POST /api/projects (create new)
-- **Task Routes**: GET /api/tasks?projectId=X (filtered by project), POST /api/tasks (create), PATCH /api/tasks/:id (update)
+- **Project Routes**: GET /api/projects (list all), GET /api/projects/:id (single project), POST /api/projects (create new), PATCH /api/projects/:id (update project name)
+- **Task Routes**: GET /api/tasks?projectId=X (filtered by project), POST /api/tasks (create), PATCH /api/tasks/:id (update), DELETE /api/tasks/:id (delete task)
+- **Analytics Routes**: GET /api/project_completeness?project=name (completion statistics with "X/Y" format)
 - **Validation & Middleware**: Zod schema validation for type safety, comprehensive error handling, and request/response logging
 
 #### Service Layer (Storage Interface)
 Abstracted data access through the IStorage interface provides:
-- Project operations: getAllProjects(), getProject(), createProject()
+- Project operations: getAllProjects(), getProject(), createProject(), updateProject()
 - Task operations: getAllTasks(), getTasksByProject(), createTask(), updateTask(), deleteTask()
 - Clean separation between business logic and data persistence
 
