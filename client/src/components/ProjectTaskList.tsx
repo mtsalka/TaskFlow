@@ -166,6 +166,10 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
     }
   };
 
+  const handleDeleteTask = (id: number) => {
+    deleteTaskMutation.mutate(id);
+  };
+
   const handleEditTask = (id: number) => {
     const task = tasks.find(t => t.id === id);
     if (task) {
@@ -249,6 +253,7 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
               task={task}
               onToggleCompletion={toggleTaskCompletion}
               onEditTask={handleEditTask}
+              onDeleteTask={handleDeleteTask}
             />
           ))
         )}
