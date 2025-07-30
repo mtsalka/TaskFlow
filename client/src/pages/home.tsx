@@ -177,18 +177,32 @@ export default function Home() {
               ) : projects.length > 0 ? (
                 <>
                   {projects.map((project) => (
-                    <button
+                    <div
                       key={project.id}
-                      onClick={() => setSelectedProject(project)}
-                      className={`w-full flex items-center space-x-2 px-2 py-1.5 rounded-md cursor-pointer transition-colors ${
+                      className={`group w-full flex items-center justify-between px-2 py-1.5 rounded-md cursor-pointer transition-colors ${
                         selectedProject?.id === project.id
                           ? "bg-orange-50 text-orange-700"
                           : "text-gray-700 hover:bg-gray-100"
                       }`}
                     >
-                      <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                      <span className="text-left">{project.name}</span>
-                    </button>
+                      <div 
+                        className="flex items-center space-x-2 flex-1"
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                        <span className="text-left">{project.name}</span>
+                      </div>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedProject(project);
+                          handleStartEditingProject();
+                        }}
+                        className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-gray-200 rounded"
+                      >
+                        <Edit2 className="w-3 h-3 text-gray-400" />
+                      </button>
+                    </div>
                   ))}
                   <button
                     onClick={() => setIsCreatingProject(true)}
