@@ -27,7 +27,7 @@
     <!-- ProjectTaskList Component -->
     <rect x="280" y="120" width="180" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
     <text x="290" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">ProjectTaskList</text>
-    <text x="290" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• Task Display & Filtering</text>
+    <text x="290" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• Task Display &amp; Filtering</text>
     <text x="290" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Progress Bar</text>
     <text x="290" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• Completion Statistics</text>
     <text x="290" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• Average Time Calc</text>
@@ -46,7 +46,7 @@
     <rect x="700" y="120" width="160" height="120" fill="#fff" stroke="#1976d2" stroke-width="1" rx="5"/>
     <text x="710" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">State Management</text>
     <text x="710" y="160" font-family="Arial, sans-serif" font-size="12" fill="#666">• React Query</text>
-    <text x="710" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Caching & Sync</text>
+    <text x="710" y="175" font-family="Arial, sans-serif" font-size="12" fill="#666">• Caching &amp; Sync</text>
     <text x="710" y="190" font-family="Arial, sans-serif" font-size="12" fill="#666">• Mutations</text>
     <text x="710" y="205" font-family="Arial, sans-serif" font-size="12" fill="#666">• React State</text>
     <text x="710" y="220" font-family="Arial, sans-serif" font-size="12" fill="#666">• Project Selection</text>
