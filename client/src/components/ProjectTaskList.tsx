@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import TaskItem from "@/components/TaskItem";
 import AddTaskForm from "@/components/AddTaskForm";
 import TaskModal from "@/components/TaskModal";
 import ProgressBar from "@/components/ProgressBar";
+import CompletionCelebration from "@/components/CompletionCelebration";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Task } from "@shared/schema";
 
@@ -44,6 +45,21 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
 
   // Convert database tasks to frontend format
   const tasks = dbTasks.map(mapDbTaskToFrontend);
+
+  // Check if all tasks are completed for celebration
+  const allTasksCompleted = tasks.length > 0 && tasks.every(task => task.completed);
+  
+  const [showCelebration, setShowCelebration] = useState(false);
+  const [previousCompletionState, setPreviousCompletionState] = useState(false);
+
+  // Show celebration when all tasks become completed
+  useEffect(() => {
+    if (allTasksCompleted && !previousCompletionState && tasks.length > 0) {
+      setShowCelebration(true);
+      setTimeout(() => setShowCelebration(false), 5000); // Auto-hide after 5 seconds
+    }
+    setPreviousCompletionState(allTasksCompleted);
+  }, [allTasksCompleted, previousCompletionState, tasks.length]);
 
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTaskText, setNewTaskText] = useState("");
@@ -284,6 +300,14 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
         onOpenChange={setShowModal}
         isEditing={editingTaskId !== null}
       />
+
+      {/* Celebration Modal */}
+      {showCelebration && (
+        <CompletionCelebration 
+          projectName={projectName}
+          onClose={() => setShowCelebration(false)}
+        />
+      )}
     </div>
   );
 }
