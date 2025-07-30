@@ -48,29 +48,27 @@ export default function CompletionCelebration({ projectName, onClose }: Completi
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={onClose}>
       <div className="relative bg-white rounded-lg p-8 max-w-md mx-4 text-center" onClick={(e) => e.stopPropagation()}>
-        {/* Salute Animation */}
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(12)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute animate-pulse"
-              style={{
-                left: `${20 + (i % 4) * 20}%`,
-                top: `${15 + Math.floor(i / 4) * 25}%`,
-                animationDelay: `${i * 0.2}s`,
-                animationDuration: '2s'
-              }}
-            >
-              🎉
-            </div>
-          ))}
-        </div>
-
         {/* Celebration Content */}
         <div className="relative z-10">
           <h2 className="text-2xl font-bold text-green-600 mb-4">
             🎊 Congratulations! 🎊
           </h2>
+
+          {/* Animated Emojis Below Title */}
+          <div className="flex justify-center items-center gap-2 mb-6">
+            {['🎉', '✨', '🌟', '🎈', '🏆', '⭐', '💫', '🎊'].map((emoji, i) => (
+              <div
+                key={`emoji-${i}`}
+                className="text-2xl animate-bounce"
+                style={{
+                  animationDelay: `${i * 0.2}s`,
+                  animationDuration: '2s'
+                }}
+              >
+                {emoji}
+              </div>
+            ))}
+          </div>
           
           <p className="text-lg mb-6 text-gray-700">
             You've completed all tasks in <strong>"{projectName}"</strong>!
@@ -87,23 +85,6 @@ export default function CompletionCelebration({ projectName, onClose }: Completi
               />
             </div>
           )}
-
-          {/* Floating Confetti Animation */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {[...Array(8)].map((_, i) => (
-              <div
-                key={`confetti-${i}`}
-                className="absolute text-2xl animate-bounce"
-                style={{
-                  left: `${10 + i * 12}%`,
-                  animationDelay: `${i * 0.3}s`,
-                  animationDuration: '3s'
-                }}
-              >
-                {['🎊', '🎉', '✨', '🌟', '🎈', '🏆', '⭐', '💫'][i]}
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
