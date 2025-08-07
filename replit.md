@@ -1,6 +1,6 @@
 # Overview
 
-This is a full-stack web application for task and project management, built with React (frontend) and Express.js (backend). It features a modern tech stack including TypeScript, Tailwind CSS, and a robust UI component library based on shadcn/ui. The backend utilizes Drizzle ORM for database operations and includes session management. Key capabilities include multi-project support, intelligent task prioritization via AI, and celebratory animations upon project completion. The project aims to provide an intuitive and efficient platform for organizing and tracking tasks across multiple projects, enhancing user productivity with smart features and a clean interface.
+This is a full-stack web application for task and project management, built with React (frontend) and Express.js (backend). It features a modern tech stack including TypeScript, Tailwind CSS, and a robust UI component library based on shadcn/ui. The backend utilizes Drizzle ORM for database operations and includes session management. Key capabilities include multi-project support, AI-powered task prioritization with OpenAI GPT-4o integration (featuring emoji-enhanced recommendations), and celebratory animations upon project completion. The project aims to provide an intuitive and efficient platform for organizing and tracking tasks across multiple projects, enhancing user productivity with intelligent recommendations and a clean interface.
 
 # User Preferences
 
@@ -54,7 +54,7 @@ The application follows a layered architecture with clear separation of concerns
 # External Dependencies
 
 - **Database**: Neon PostgreSQL (serverless database hosting).
-- **AI Service**: OpenAI API (GPT-4o model for task prioritization).
+- **AI Service**: OpenAI API (GPT-4o model for intelligent task prioritization with emoji-enhanced recommendations).
 - **Meme Generation**: Memegen.link API (dynamic celebratory meme generation).
 - **UI Library**: Radix UI (primitives for shadcn/ui components).
 - **Icons**: Lucide React.
