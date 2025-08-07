@@ -9,6 +9,8 @@ import {
   Eye,
   MoreHorizontal,
   Edit2,
+  LogOut,
+  User,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -16,6 +18,7 @@ import { queryClient } from "@/lib/queryClient";
 import ProjectTaskList from "@/components/ProjectTaskList";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAuth } from "@/hooks/useAuth";
 
 type Project = {
   id: number;
@@ -23,6 +26,7 @@ type Project = {
 };
 
 export default function Home() {
+  const { user } = useAuth();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState("");
@@ -104,8 +108,40 @@ export default function Home() {
     setEditingProjectName("");
   };
   return (
-    <div className="flex h-screen bg-gray-50">
-      {/* Sidebar */}
+    <div className="flex flex-col h-screen bg-gray-50">
+      {/* User Header */}
+      {user && (
+        <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <User className="h-5 w-5 text-gray-600" />
+            <div>
+              <span className="text-sm font-medium text-gray-900" data-testid="text-username">
+                {user?.firstName && user?.lastName 
+                  ? `${user.firstName} ${user.lastName}` 
+                  : user?.email || 'User'
+                }
+              </span>
+              {user?.email && user?.firstName && (
+                <div className="text-xs text-gray-500">{user.email}</div>
+              )}
+            </div>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => window.location.href = '/api/logout'}
+            className="text-gray-600 hover:text-gray-900"
+            data-testid="button-logout"
+          >
+            <LogOut className="h-4 w-4 mr-2" />
+            Log Out
+          </Button>
+        </div>
+      )}
+      
+      {/* Main Layout */}
+      <div className="flex flex-1">
+        {/* Sidebar */}
       <div className="w-80 bg-gray-50 border-r border-gray-200 flex flex-col">
         {/* Search */}
         <div className="p-4">
@@ -320,6 +356,7 @@ export default function Home() {
             <div className="text-center mt-20">Loading projects...</div>
           ) : null}
         </main>
+      </div>
       </div>
     </div>
   );
