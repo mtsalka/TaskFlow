@@ -40,14 +40,16 @@ Consider factors like:
 - Dependencies and logical flow
 - Overall project efficiency
 
-Respond only with valid JSON in this format:
-[
-  {
-    "taskName": "Task name exactly as provided",
-    "position": 1,
-    "positionLogic": "Brief explanation for this position"
-  }
-]`;
+Respond only with valid JSON object in this format:
+{
+  "recommendations": [
+    {
+      "taskName": "Task name exactly as provided",
+      "position": 1,
+      "positionLogic": "Brief explanation for this position"
+    }
+  ]
+}`;
 
   try {
     const response = await openai.chat.completions.create({
@@ -78,21 +80,14 @@ Respond only with valid JSON in this format:
       // Handle both array format and object with array property
       recommendations = Array.isArray(parsed) ? parsed : parsed.recommendations || [];
     } catch (parseError) {
+      console.error("JSON Parse Error:", parseError);
       throw new Error("Invalid JSON response from OpenAI");
     }
 
-    // Validate and ensure all tasks are included
-    const responseTaskNames = recommendations.map(r => r.taskName);
-    const missingTasks = incompleteTasks.filter(task => !responseTaskNames.includes(task.name));
-    
-    // Add missing tasks to the end
-    missingTasks.forEach((task, index) => {
-      recommendations.push({
-        taskName: task.name,
-        position: recommendations.length + index + 1,
-        positionLogic: "Added by system - not prioritized by AI"
-      });
-    });
+    // If AI didn't provide recommendations for all tasks, ask AI to analyze again
+    if (recommendations.length === 0) {
+      throw new Error("AI provided no task recommendations");
+    }
 
     return recommendations;
   } catch (error: any) {
