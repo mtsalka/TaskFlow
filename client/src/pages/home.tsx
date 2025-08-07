@@ -11,6 +11,8 @@ import {
   Edit2,
   LogOut,
   User,
+  Menu,
+  X,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -32,6 +34,7 @@ export default function Home() {
   const [newProjectName, setNewProjectName] = useState("");
   const [isEditingProjectName, setIsEditingProjectName] = useState(false);
   const [editingProjectName, setEditingProjectName] = useState("");
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Fetch all projects
   const { data: projects = [], isLoading: projectsLoading } = useQuery<Project[]>({
@@ -111,8 +114,17 @@ export default function Home() {
     <div className="flex flex-col h-screen bg-gray-50">
       {/* User Header */}
       {user && (
-        <div className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
+        <div className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3 flex items-center justify-between">
           <div className="flex items-center space-x-3">
+            {/* Mobile menu button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
+              className="md:hidden p-1 h-8 w-8"
+            >
+              {isMobileSidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </Button>
             <User className="h-5 w-5 text-gray-600" />
             <div>
               <span className="text-sm font-medium text-gray-900" data-testid="text-username">
@@ -122,7 +134,7 @@ export default function Home() {
                 }
               </span>
               {user?.email && user?.firstName && (
-                <div className="text-xs text-gray-500">{user.email}</div>
+                <div className="text-xs text-gray-500 hidden sm:block">{user.email}</div>
               )}
             </div>
           </div>
@@ -133,16 +145,30 @@ export default function Home() {
             className="text-gray-600 hover:text-gray-900"
             data-testid="button-logout"
           >
-            <LogOut className="h-4 w-4 mr-2" />
-            Log Out
+            <LogOut className="h-4 w-4 sm:mr-2" />
+            <span className="hidden sm:inline">Log Out</span>
           </Button>
         </div>
       )}
       
       {/* Main Layout */}
-      <div className="flex flex-1">
+      <div className="flex flex-1 relative">
+        {/* Mobile Sidebar Overlay */}
+        {isMobileSidebarOpen && (
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
+            onClick={() => setIsMobileSidebarOpen(false)}
+          />
+        )}
+        
         {/* Sidebar */}
-      <div className="w-80 bg-gray-50 border-r border-gray-200 flex flex-col">
+        <div className={`
+          ${isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+          md:translate-x-0 transition-transform duration-300 ease-in-out
+          fixed md:relative inset-y-0 left-0 z-50 md:z-0
+          w-80 sm:w-80 bg-gray-50 border-r border-gray-200 flex flex-col
+          ${user ? 'top-[60px] md:top-0' : 'top-0'}
+        `}>
         {/* Search */}
         <div className="p-4">
           <div className="relative">
@@ -223,7 +249,10 @@ export default function Home() {
                     >
                       <div 
                         className="flex items-center space-x-2 flex-1"
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => {
+                          setSelectedProject(project);
+                          setIsMobileSidebarOpen(false); // Close mobile sidebar on selection
+                        }}
                       >
                         <div className="w-2 h-2 rounded-full bg-green-500"></div>
                         <span className="text-left">{project.name}</span>
@@ -263,14 +292,14 @@ export default function Home() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col bg-white md:ml-0">
         {/* Header */}
         {selectedProject && (
-          <header className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <span className="text-gray-500">My Projects / </span>
+          <header className="px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 flex items-center justify-between">
+            <div className="flex items-center space-x-2 min-w-0 flex-1">
+              <span className="text-gray-500 text-sm hidden sm:inline">My Projects / </span>
               {isEditingProjectName ? (
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 flex-1">
                   <Input
                     value={editingProjectName}
                     onChange={(e) => setEditingProjectName(e.target.value)}
@@ -279,27 +308,26 @@ export default function Home() {
                       if (e.key === "Escape") handleCancelEditingProject();
                     }}
                     onBlur={handleSaveProjectName}
-                    className="h-6 px-2 text-sm border-gray-300 focus:border-orange-500 focus:ring-orange-500"
-                    style={{ width: `${Math.max(editingProjectName.length * 8 + 32, 120)}px` }}
+                    className="h-6 px-2 text-sm sm:text-base border-gray-300 focus:border-orange-500 focus:ring-orange-500 flex-1"
                     autoFocus
                   />
                 </div>
               ) : (
                 <div 
-                  className="group flex items-center space-x-1 cursor-pointer hover:bg-gray-50 px-1 py-0.5 rounded"
+                  className="group flex items-center space-x-1 cursor-pointer hover:bg-gray-50 px-1 py-0.5 rounded min-w-0"
                   onClick={handleStartEditingProject}
                 >
-                  <span className="text-gray-900">{selectedProject.name}</span>
-                  <Edit2 className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="text-base sm:text-lg font-semibold text-gray-900 truncate">{selectedProject.name}</span>
+                  <Edit2 className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                 </div>
               )}
             </div>
-            <div className="flex items-center space-x-4">
-              <button className="text-gray-500 hover:text-gray-700 flex items-center space-x-1">
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <button className="text-gray-500 hover:text-gray-700 hidden sm:flex items-center space-x-1">
                 <Share className="w-4 h-4" />
                 <span>Share</span>
               </button>
-              <button className="text-gray-500 hover:text-gray-700 flex items-center space-x-1">
+              <button className="text-gray-500 hover:text-gray-700 hidden sm:flex items-center space-x-1">
                 <Eye className="w-4 h-4" />
                 <span>View: 1</span>
               </button>
@@ -311,16 +339,17 @@ export default function Home() {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 px-6 py-6">
+        <main className="flex-1 px-4 sm:px-6 py-4 sm:py-6">
           {isCreatingProject ? (
-            <div className="max-w-md mx-auto mt-20">
-              <h2 className="text-xl font-semibold mb-4">Create New Project</h2>
+            <div className="max-w-md mx-auto mt-8 sm:mt-20">
+              <h2 className="text-lg sm:text-xl font-semibold mb-4">Create New Project</h2>
               <div className="space-y-4">
                 <Input
                   placeholder="Project name"
                   value={newProjectName}
                   onChange={(e) => setNewProjectName(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleCreateProject()}
+                  className="text-base"
                   autoFocus
                 />
                 <div className="flex space-x-2">
@@ -343,9 +372,9 @@ export default function Home() {
               </div>
             </div>
           ) : projects.length === 0 && !projectsLoading ? (
-            <div className="max-w-md mx-auto mt-20 text-center">
-              <h2 className="text-xl font-semibold mb-4">Create your first project to start</h2>
-              <Button onClick={() => setIsCreatingProject(true)}>
+            <div className="max-w-md mx-auto mt-8 sm:mt-20 text-center">
+              <h2 className="text-lg sm:text-xl font-semibold mb-4">Create your first project to start</h2>
+              <Button onClick={() => setIsCreatingProject(true)} className="w-full sm:w-auto">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Project
               </Button>
@@ -353,7 +382,7 @@ export default function Home() {
           ) : selectedProject ? (
             <ProjectTaskList projectName={selectedProject.name} projectId={selectedProject.id} />
           ) : projectsLoading ? (
-            <div className="text-center mt-20">Loading projects...</div>
+            <div className="text-center mt-8 sm:mt-20 text-sm sm:text-base">Loading projects...</div>
           ) : null}
         </main>
       </div>

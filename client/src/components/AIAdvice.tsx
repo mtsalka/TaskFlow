@@ -48,25 +48,30 @@ export function AIAdvice({ projectId }: AIAdviceProps) {
   };
 
   return (
-    <div className="mt-6 space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold flex items-center gap-2">
-          <Lightbulb className="h-5 w-5 text-yellow-500" />
-          AI Task Prioritization Advice
+    <div className="mt-4 sm:mt-6 space-y-4">
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <h3 className="text-base sm:text-lg font-semibold flex items-center gap-2">
+          <Lightbulb className="h-4 w-4 sm:h-5 sm:w-5 text-yellow-500" />
+          <span className="hidden sm:inline">AI Task Prioritization Advice</span>
+          <span className="sm:hidden">AI Advice</span>
         </h3>
         <Button
           onClick={getAIAdvice}
           disabled={isLoading}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 text-xs sm:text-sm h-8 sm:h-auto px-2 sm:px-4"
           data-testid="button-get-ai-advice"
         >
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Getting advice...
+              <span className="hidden sm:inline">Getting advice...</span>
+              <span className="sm:hidden">Loading...</span>
             </>
           ) : (
-            "Get AI advice"
+            <>
+              <span className="hidden sm:inline">Get AI advice</span>
+              <span className="sm:hidden">Get advice</span>
+            </>
           )}
         </Button>
       </div>
@@ -77,26 +82,26 @@ export function AIAdvice({ projectId }: AIAdviceProps) {
             <CardTitle className="text-base">Recommended Task Order</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               {recommendations
                 .sort((a, b) => a.position - b.position)
                 .map((rec, index) => (
                   <div
                     key={`${rec.taskName}-${index}`}
-                    className="flex items-start gap-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800"
+                    className="flex items-start gap-2 sm:gap-3 p-2 sm:p-3 border rounded-lg bg-gray-50 dark:bg-gray-800"
                     data-testid={`recommendation-${index}`}
                   >
                     <Badge
                       variant="secondary"
-                      className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold"
+                      className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm"
                     >
                       {rec.position}
                     </Badge>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-sm" data-testid={`task-name-${index}`}>
+                      <h4 className="font-medium text-xs sm:text-sm" data-testid={`task-name-${index}`}>
                         {rec.taskName}
                       </h4>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-1" data-testid={`task-logic-${index}`}>
+                      <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1" data-testid={`task-logic-${index}`}>
                         {rec.positionLogic}
                       </p>
                     </div>

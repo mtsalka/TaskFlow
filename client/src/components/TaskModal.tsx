@@ -46,17 +46,17 @@ export default function TaskModal({
 }: TaskModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] w-[95vw] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{isEditing ? "Edit Task" : "Add New Task"}</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-base sm:text-lg">{isEditing ? "Edit Task" : "Add New Task"}</DialogTitle>
+          <DialogDescription className="text-sm">
             {isEditing 
               ? "Update the task details below." 
               : "Create a new task with title, description, priority, and size."
             }
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
+        <div className="grid gap-3 sm:gap-4 py-4">
           <div className="grid gap-2">
             <Label htmlFor="title">Task title</Label>
             <Input
@@ -66,7 +66,7 @@ export default function TaskModal({
                 onModalDataChange({ ...modalData, title: e.target.value })
               }
               placeholder="Enter task title"
-              className="text-xs"
+              className="text-sm"
             />
           </div>
           <div className="grid gap-2">
@@ -118,13 +118,13 @@ export default function TaskModal({
             </Select>
           </div>
         </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={onCancel}>
+        <DialogFooter className="flex-col sm:flex-row gap-2 sm:gap-0">
+          <Button variant="outline" onClick={onCancel} className="w-full sm:w-auto">
             Cancel
           </Button>
           <Button
             onClick={onSave}
-            className="bg-blue-500 hover:bg-blue-600"
+            className="w-full sm:w-auto bg-blue-500 hover:bg-blue-600"
           >
             {isEditing ? "Update" : "Save"}
           </Button>

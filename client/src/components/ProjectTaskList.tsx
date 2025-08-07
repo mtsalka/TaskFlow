@@ -239,7 +239,7 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
     });
   };
 
-  const handleKeyDown = (e: KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
       handleAddTask();
     } else if (e.key === "Escape") {
@@ -248,8 +248,8 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
   };
 
   return (
-    <div>
-      <h1 className="text-xl font-medium text-gray-900 mb-6">{projectName}</h1>
+    <div className="px-4 sm:px-0">
+      <h1 className="text-lg sm:text-xl font-medium text-gray-900 mb-4 sm:mb-6">{projectName}</h1>
 
       {/* Progress Bar */}
       <ProgressBar 
@@ -259,7 +259,7 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
       />
 
       {/* Task List */}
-      <div className="space-y-3">
+      <div className="space-y-2 sm:space-y-3">
         {isLoading ? (
           <div className="text-gray-500">Loading tasks...</div>
         ) : error ? (
