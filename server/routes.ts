@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertTaskSchema, insertProjectSchema, type InsertTask } from "@shared/schema";
 import { z } from "zod";
+import { getTaskPrioritizationAdvice } from "./ai-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Project routes
@@ -240,6 +241,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting task:", error);
       res.status(500).json({ error: "Failed to delete task" });
+    }
+  });
+
+  // POST /api/projects/:id/ai-advice - Get AI prioritization advice for project tasks
+  app.post("/api/projects/:id/ai-advice", async (req, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      if (isNaN(projectId)) {
+        return res.status(400).json({ error: "Invalid project ID" });
+      }
+
+      // Get project to verify it exists
+      const project = await storage.getProject(projectId);
+      if (!project) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+
+      // Get tasks for the project
+      const tasks = await storage.getTasksByProject(projectId);
+      
+      // Get AI recommendations
+      const recommendations = await getTaskPrioritizationAdvice(tasks);
+      
+      // Store the recommendation in the project
+      const recommendationString = JSON.stringify(recommendations);
+      await storage.updateProjectRecommendation(projectId, recommendationString);
+
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error getting AI advice:", error);
+      res.status(500).json({ error: "Failed to get AI recommendations" });
     }
   });
 

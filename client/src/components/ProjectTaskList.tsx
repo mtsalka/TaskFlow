@@ -5,6 +5,7 @@ import AddTaskForm from "@/components/AddTaskForm";
 import TaskModal from "@/components/TaskModal";
 import ProgressBar from "@/components/ProgressBar";
 import CompletionCelebration from "@/components/CompletionCelebration";
+import { AIAdvice } from "@/components/AIAdvice";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Task } from "@shared/schema";
 
@@ -289,6 +290,9 @@ export default function ProjectTaskList({ projectName, projectId }: ProjectTaskL
         }}
         onKeyDown={handleKeyDown}
       />
+
+      {/* AI Advice Section */}
+      <AIAdvice projectId={projectId} />
 
       {/* Add/Edit Task Modal */}
       <TaskModal

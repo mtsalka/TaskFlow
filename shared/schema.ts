@@ -12,6 +12,7 @@ export const users = pgTable("users", {
 export const projects = pgTable("projects", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  aiRecommendation: text("ai_recommendation"),
 });
 
 export const tasks = pgTable("tasks", {

@@ -15,6 +15,7 @@ export interface IStorage {
   getProject(id: number): Promise<Project | undefined>;
   createProject(project: InsertProject): Promise<Project>;
   updateProject(id: number, updates: Partial<InsertProject>): Promise<Project | undefined>;
+  updateProjectRecommendation(id: number, recommendation: string): Promise<Project | undefined>;
   
   // Task operations
   getAllTasks(): Promise<Task[]>;
@@ -67,6 +68,15 @@ export class DatabaseStorage implements IStorage {
     const [project] = await db
       .update(projects)
       .set(updates)
+      .where(eq(projects.id, id))
+      .returning();
+    return project || undefined;
+  }
+
+  async updateProjectRecommendation(id: number, recommendation: string): Promise<Project | undefined> {
+    const [project] = await db
+      .update(projects)
+      .set({ aiRecommendation: recommendation })
       .where(eq(projects.id, id))
       .returning();
     return project || undefined;
