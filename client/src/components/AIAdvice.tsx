@@ -31,7 +31,8 @@ export function AIAdvice({ projectId }: AIAdviceProps) {
       });
       
       if (!response.ok) {
-        throw new Error("Failed to get AI recommendations");
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to get AI recommendations");
       }
       
       const data = await response.json();
@@ -39,7 +40,8 @@ export function AIAdvice({ projectId }: AIAdviceProps) {
       setHasRecommendations(true);
     } catch (error) {
       console.error("Error getting AI advice:", error);
-      // You could add toast notification here for error handling
+      alert(`Error getting AI advice: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      // You could add toast notification here for better error handling
     } finally {
       setIsLoading(false);
     }

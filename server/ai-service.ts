@@ -95,8 +95,20 @@ Respond only with valid JSON in this format:
     });
 
     return recommendations;
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error getting AI recommendations:", error);
-    throw new Error("Failed to get AI recommendations");
+    
+    // Check for OpenAI specific error codes and messages
+    if (error.code === 'insufficient_quota' || 
+        error.message?.includes('exceeded your current quota') ||
+        (error.constructor && error.constructor.name === 'RateLimitError')) {
+      throw new Error("OpenAI API quota exceeded. Please add billing credits to your OpenAI account.");
+    } else if (error.code === 'invalid_api_key' || error.message?.includes('Incorrect API key')) {
+      throw new Error("Invalid OpenAI API key. Please check your API key configuration.");
+    } else if (error.status === 429 || error.message?.includes('rate limit')) {
+      throw new Error("OpenAI API rate limit exceeded. Please try again later.");
+    }
+    
+    throw new Error(`Failed to get AI recommendations: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }

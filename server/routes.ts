@@ -271,7 +271,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(recommendations);
     } catch (error) {
       console.error("Error getting AI advice:", error);
-      res.status(500).json({ error: "Failed to get AI recommendations" });
+      const errorMessage = error instanceof Error ? error.message : "Failed to get AI recommendations";
+      res.status(500).json({ error: errorMessage });
     }
   });
 
