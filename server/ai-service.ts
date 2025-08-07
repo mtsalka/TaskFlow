@@ -89,7 +89,14 @@ Respond only with valid JSON object in this format:
       throw new Error("AI provided no task recommendations");
     }
 
-    return recommendations;
+    // Add random emojis to make advice more engaging
+    const emojis = ['🚀', '⭐', '🎯', '💡', '🔥', '✨', '🎉', '💪', '🌟', '⚡', '🎊', '🏆', '💎', '🎈', '🌈'];
+    const recommendationsWithEmojis = recommendations.map(rec => ({
+      ...rec,
+      positionLogic: `${emojis[Math.floor(Math.random() * emojis.length)]} ${rec.positionLogic}`
+    }));
+
+    return recommendationsWithEmojis;
   } catch (error: any) {
     console.error("Error getting AI recommendations:", error);
     
